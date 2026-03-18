@@ -1,3 +1,7 @@
+import os
+from dotenv import load_dotenv
+import uvicorn
+
 from fastapi import FastAPI, HTTPException, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
 import logging
@@ -9,6 +13,10 @@ from app.event_handlers import event_handler
 from app.websocket_manager import ws_manager
 from app.storage import job_storage
 
+load_dotenv()
+
+HOST = os.getenv("HOST", "localhost")
+PORT = int(os.getenv("PORT", "8000"))
 
 logging.basicConfig(
     level=logging.INFO,
@@ -124,5 +132,4 @@ async def health_check():
 
 
 if __name__ == "__main__":
-    import uvicorn
-    uvicorn.run(app, host="0.0.0.0", port=8000)
+    uvicorn.run(app, host=HOST, port=PORT)

@@ -1,3 +1,6 @@
+import os
+from dotenv import load_dotenv
+
 import pytest
 import json
 import requests
@@ -7,9 +10,11 @@ from datetime import datetime
 import threading
 import time
 
-# Базовый URL для HTTP запросов
-BASE_URL = "http://localhost:8000"
-WS_URL = "ws://localhost:8000/ws"
+load_dotenv()
+
+# Базовые URL
+BASE_URL = os.getenv("BASE_URL", "http://localhost:8000")
+WS_URL = os.getenv("WS_URL", "ws://localhost:8000/ws")
 
 # Убедитесь что сервер запущен перед тестами
 @pytest.fixture(scope="session", autouse=True)

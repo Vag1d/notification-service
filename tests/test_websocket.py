@@ -1,3 +1,6 @@
+import os
+from dotenv import load_dotenv
+
 import pytest
 import asyncio
 import json
@@ -6,9 +9,12 @@ import websockets
 from datetime import datetime
 import time
 
+
+load_dotenv()
+
 # Базовые URL
-BASE_URL = "http://localhost:8000"
-WS_URL = "ws://localhost:8000/ws"
+BASE_URL = os.getenv("BASE_URL", "http://localhost:8000")
+WS_URL = os.getenv("WS_URL", "ws://localhost:8000/ws")
 
 def print_with_timestamp(*args, **kwargs):
     """Функция для печати с временной меткой"""
